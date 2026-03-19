@@ -1,0 +1,44 @@
+# ============================================================
+# Training Configuration for BigPatent Hierarchical Summarizer
+# ============================================================
+
+# ------- Model -------
+# Use bart-base for CPU training; switch to facebook/bart-large-cnn for GPU.
+model_name: "facebook/bart-base"
+
+# ------- Paths -------
+data_path: null          # Path to BigPatent JSONL file. null → synthetic smoke data.
+output_dir: "./outputs"  # Checkpoints & logs saved here.
+
+# ------- Input / Target lengths (in tokens) -------
+max_input_len: 1024      # BART max is 1024
+max_target_len: 256      # Max summary token length
+
+# ------- Training -------
+train_ratio: 0.90
+val_ratio:   0.05
+# (remaining 0.05 → test, used by evaluate.py)
+
+per_device_train_batch_size: 2
+per_device_eval_batch_size:  2
+gradient_accumulation_steps: 4   # Effective batch = 8 per device
+num_train_epochs: 3
+learning_rate:    3.0e-5
+weight_decay:     0.01
+warmup_steps:     200
+max_grad_norm:    1.0
+
+# ------- Precision -------
+fp16: false   # Set true if CUDA GPU is present
+
+# ------- Checkpointing / Logging -------
+save_steps:     500
+eval_steps:     500
+logging_steps:  50
+save_total_limit: 3
+load_best_model_at_end: true
+metric_for_best_model: "rouge2"
+
+# ------- Generation (eval / inference) -------
+num_beams: 4
+length_penalty: 2.0

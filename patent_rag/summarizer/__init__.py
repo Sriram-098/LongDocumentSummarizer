@@ -1,0 +1,1 @@
+from patent_rag.summarizer.hierarchical import HierarchicalSummarizer

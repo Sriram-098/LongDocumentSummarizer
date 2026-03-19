@@ -1,0 +1,34 @@
+model:
+  name: "facebook/bart-large-cnn"   # swap to ./checkpoints after fine-tuning
+  device: -1                         # -1=CPU, 0+=GPU
+
+embedding:
+  model: "all-MiniLM-L6-v2"
+  chunk_size: 200
+  chunk_overlap: 50
+
+retrieval:
+  top_k: 5
+  index_path: "./patent_rag/rag/faiss_index"   # persisted index location
+
+summarization:
+  chunk_max_input_tokens: 1024
+  chunk_summary_max: 150
+  chunk_summary_min: 40
+  doc_summary_max: 256
+  doc_summary_min: 80
+
+training:
+  output_dir: "./checkpoints"
+  num_train_epochs: 3
+  per_device_train_batch_size: 2
+  per_device_eval_batch_size: 2
+  warmup_steps: 200
+  weight_decay: 0.01
+  max_train_samples: 5000
+  max_val_samples: 500
+  fp16: false
+  cpc_code: "a"                      # BigPatent CPC category to train on
+
+data:
+  max_docs: 500                      # max docs to index from uploaded file
